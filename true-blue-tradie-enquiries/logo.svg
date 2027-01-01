@@ -1,0 +1,7 @@
+<svg width="228" height="50" viewBox="0 0 228 50" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="True Blue Tradie Marketing">
+  <defs><linearGradient id="tbg" x1="0" y1="0" x2="50" y2="50" gradientUnits="userSpaceOnUse"><stop stop-color="#F2924A"/><stop offset="1" stop-color="#E0762A"/></linearGradient></defs>
+  <rect width="50" height="50" rx="10" fill="url(#tbg)"/>
+  <text x="25" y="33" text-anchor="middle" font-family="Overused Grotesk, Arial, sans-serif" font-size="22" font-weight="700" fill="#120a03">TB</text>
+  <text x="62" y="23" font-family="Overused Grotesk, Arial, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF" letter-spacing="-0.3">True Blue Tradie</text>
+  <text x="62" y="42" font-family="Overused Grotesk, Arial, sans-serif" font-size="13" font-weight="500" fill="#F2924A" letter-spacing="1.6">MARKETING</text>
+</svg>
