@@ -1,4 +1,5 @@
 // The owner types what he charges; the planner quotes every size and prints a sheet the customer keeps. No price is ever supplied by us.
+if (document.body.dataset.l !== 'ficha') await (async function semPreco() {
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)], ficha = $('#ficha'), rodape = $('footer');
 const SET = location.pathname.match(/(garden-room|shed|conservatory|steel-building)-planner/)?.[1] || 'garden-room', PE = SET === 'shed', DENTRO = window.top !== window;
 const nome = $('.placa img')?.alt || document.title.split('|').pop().trim(), COISA = {'garden-room': 'garden room', shed: 'shed', conservatory: /orangery/i.test($('#send h2')?.textContent || '') ? 'orangery' : 'conservatory', 'steel-building': 'building'}[SET], UN = PE ? 'square foot' : 'square metre';
@@ -37,3 +38,4 @@ new IntersectionObserver(([e]) => { vista = e.isIntersecting; faixa.classList.to
 $('.pq-cop', sec).addEventListener('click', async e => { const b = e.currentTarget, t = 'Copy the link to this design'; try { await navigator.clipboard.writeText(location.href); b.textContent = 'Link copied'; } catch { b.textContent = 'Copy it from the address bar'; } setTimeout(() => b.textContent = t, 2400); });
 $('.pq-pdf', sec).addEventListener('click', async () => { suja = true; vista = true; clearTimeout(tm); while (pintando) await new Promise(r => setTimeout(r, 60)); await pinta(); const f = $('.pq-folha', sec).cloneNode(true); f.id = 'imprime'; const de = $$('canvas', sec), pa = $$('canvas', f); await Promise.all(pa.map((c, i) => { const m = new Image(); m.src = de[i].toDataURL('image/jpeg', .9); m.className = c.className; m.alt = ''; c.replaceWith(m); return m.decode(); })); const a = document.createElement('p'); a.className = 'pq-end'; a.textContent = location.href; f.append(a); $('#imprime')?.remove(); document.body.append(f); document.documentElement.classList.add('papel'); addEventListener('afterprint', () => { f.remove(); document.documentElement.classList.remove('papel'); }, {once: true}); window.print(); });
 conta();
+})();
